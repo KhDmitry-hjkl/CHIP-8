@@ -1,0 +1,11 @@
+
+build/
+
+*.a
+*.o
+*.so
+*.dll
+*.out
+*.exe
+*.lib
+*.def
