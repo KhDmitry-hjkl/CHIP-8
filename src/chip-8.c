@@ -488,12 +488,14 @@ byte exec_opcode(word opcode) {
                 case 0x0033: opcodeFX33(opcode); break;
                 case 0x0055: opcodeFX55(opcode); break;
                 case 0x0065: opcodeFX65(opcode); break;
+                default:     return 1;
             }
             break;
         case 0xE000:
             switch (opcode & 0x00FF) {
                 case 0x00A1: opcodeEXA1(opcode); break;
                 case 0x009E: opcodeEX9E(opcode); break;
+                default: return 1;
             }
             break;
         case 0xD000: opcodeDXYN(opcode); break;
@@ -512,6 +514,7 @@ byte exec_opcode(word opcode) {
                 case 0x0006: opcode8XY6(opcode); break;
                 case 0x0007: opcode8XY7(opcode); break;
                 case 0x000E: opcode8XYE(opcode); break;
+                default:     return 1;
             }
             break;
         case 0x7000: opcode7XNN(opcode); break;
@@ -525,10 +528,11 @@ byte exec_opcode(word opcode) {
             switch (opcode & 0x000F) {
                 case 0x0000: opcode00E0(opcode); break;
                 case 0x000E: opcode00EE(opcode); break;
+                default:     return 1;
             }
             break;
         default: {
-            return 1; // Это вообще возможно?
+            return 1;
         }
     }
 
